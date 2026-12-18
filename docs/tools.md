@@ -11,8 +11,8 @@ Card outputs use stable `id` and `slug`, `name`, `number`, `arcana` (`major` or 
 | Tool | Input | Result |
 | --- | --- | --- |
 | `get_daily_card` | `date?: YYYY-MM-DD`, `timezone?: IANA timezone` | One card for a date/local-day; shared-vs-per-visitor behavior is pending owner decision |
-| `draw_single_card` | Whether `include_reversed` remains is pending | One secure-random card; supplied data specifies upright-only interactive draws |
-| `draw_three_cards` | `spread_type` enum; whether `include_reversed` remains is pending | Three distinct cards in named spread positions |
+| `draw_single_card` | None | One secure-random upright card |
+| `draw_three_cards` | `spread_type` enum | Three distinct upright cards in named spread positions |
 | `get_card_meaning` | `card_id`, `orientation` enum | Selected card's traditional symbolic meaning and keywords |
 | `list_tarot_cards` | `arcana?`, `suit?`, `limit?`, `offset?` | Stable, filtered page of cards and pagination metadata |
 
@@ -37,7 +37,7 @@ Each tool must publish explicit MCP annotations. Planned values for every tool: 
 
 ## Pending source-data alignment
 
-The staged `data/README.md` specifies upright-only interactive readings and says reversed meanings are educational card-detail content. The initial plugin brief specified reversed draws. The staged daily spread specifies `daily_per_visitor`, while the initial brief specified one shared deterministic card. The owner is choosing which product contract to use; this document intentionally does not resolve that mismatch.
+The staged `data/README.md` specifies upright-only interactive readings and says reversed meanings are educational card-detail content. The owner confirmed that readings will not draw reversed cards. The staged daily spread specifies `daily_per_visitor`, while the initial brief specified one shared deterministic card; the owner decision on that behavior is still pending.
 
 ## UI resource
 
