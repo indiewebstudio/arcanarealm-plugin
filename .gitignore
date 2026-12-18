@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.zip
+*.tmp
+*.log
+# Never add private tarot data or card image collections to the public package.
+data/
+cards/

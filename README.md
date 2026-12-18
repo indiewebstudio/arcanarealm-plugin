@@ -24,3 +24,13 @@ Architecture and submission requirements are being documented. The package is no
 - Private MCP service: repository location to be confirmed
 
 The repositories remain independent and communicate only through the public MCP protocol.
+
+## Repository layout
+
+- `plugin.json` and `mcp.json` will define the portable package and remote server connection.
+- `assets/` will contain only approved public branding assets, never tarot data or card images.
+- `skills/` is optional and will be added only if a useful, policy-compliant skill is justified.
+- `docs/` records the architecture, tool contract, submission requirements, and testing plan.
+- `scripts/` will contain package validation and ZIP generation helpers; those development scripts will be excluded from the submission ZIP.
+
+Source card data and card images are staged outside both repositories in the workspace-level `_temp/` directory and, after review, belong only in the private MCP repository.

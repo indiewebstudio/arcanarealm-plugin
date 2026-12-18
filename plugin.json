@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arcanarealm",
+  "version": "1.0.0",
+  "description": "Tarot readings and card meanings for symbolic reflection.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ArcanaRealm",
+        "shortDescription": "Tarot for reflection",
+        "longDescription": "Draw tarot cards, explore their traditional meanings, and use spreads as prompts for symbolic reflection. Readings are for reflection and entertainment, not factual predictions or professional advice.",
+        "category": "Entertainment",
+        "capabilities": [
+          "Draw tarot cards",
+          "Explore card meanings"
+        ],
+        "websiteURL": "https://arcanarealm.com/",
+        "supportURL": "https://arcanarealm.com/contact/",
+        "privacyPolicyURL": "https://arcanarealm.com/privacy/",
+        "termsOfServiceURL": "https://arcanarealm.com/terms/",
+        "defaultPrompt": [
+          "Draw one tarot card for reflection.",
+          "Give me a three-card past, present, and future spread."
+        ]
+      }
+    }
+  }
+}

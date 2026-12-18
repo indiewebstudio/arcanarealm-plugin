@@ -7,3 +7,4 @@
 - Do not add lifecycle hooks or app references unless current public submission rules explicitly permit and require them.
 - Do not claim compatibility with Claude or another host until tested there.
 - Do not invent publisher identity, contact, legal URLs, licenses, or asset provenance.
+- Owner-supplied tarot data and images arrive in the workspace-level `_temp/` directory and belong only in the private MCP repository after review.
