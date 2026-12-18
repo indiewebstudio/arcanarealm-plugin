@@ -109,7 +109,7 @@ For a remote MCP submission, provide:
 - `publication.release_notes` for the initial release.
 - Public website, support, privacy, and terms URLs.
 - Production MCP URL and `auth.type: "none"` in the package; complete the dashboard domain-verification challenge at `/.well-known/openai-apps-challenge` on the MCP host or eligible parent host.
-- A successful current tool scan. Every tool must publish explicit `readOnlyHint`, `openWorldHint`, and `destructiveHint` values. Include accurate submission justifications for each; all five planned ArcanaRealm tools are read-only, non-destructive, and do not access the open world.
+- A successful current tool scan. Every tool publishes explicit `readOnlyHint`, `openWorldHint`, and `destructiveHint` values. Include accurate submission justifications for each; all five ArcanaRealm tools are read-only, non-destructive, and do not access the open world.
 - Verified publisher identity, required policy attestations, valid logo/icon assets, listing copy, and three or fewer starter prompts.
 
 OpenAI-specific settings are nested under `plugin.json` → `extensions.com.openai`. For portable Agent Plugins, OpenAI uses that object instead of merging it with `.codex-plugin/plugin.json`. Listing metadata belongs in `interface`; review test cases and demo recording belong in `review`; release notes and country targeting belong in `publication`.
@@ -127,6 +127,6 @@ Do not set `developerName` to Indie Web Studio until business verification is co
 
 The website footer links to About, Privacy, Terms, and Contact; the public contact page is `https://arcanarealm.com/contact/`. Privacy and terms link destinations resolve by site navigation to `https://arcanarealm.com/privacy/` and `https://arcanarealm.com/terms/`. The web reader could not retrieve the privacy and terms page bodies, so their live reachability and contents are not yet verified.
 
-The privacy policy must describe this plugin's actual server-side behavior, including tool inputs (date/timezone, card filters and identifiers), any IP/security metadata processed at Cloudflare/Nginx, recipients/processors, purposes, retention, and user controls. The site currently describes readings as running entirely in the browser and questions/cards not being sent to it; revise or supplement that disclosure before launching a server-backed plugin if required.
+The privacy policy must describe this plugin's actual server-side behavior, including tool inputs (card filters and identifiers), any IP/security metadata processed at Cloudflare/Nginx, recipients/processors, purposes, retention, and user controls. The site currently describes readings as running entirely in the browser and questions/cards not being sent to it; revise or supplement that disclosure before launching a server-backed plugin if required.
 
 Before final upload, recheck all fields in the current submission portal. The portal may add validation beyond ZIP upload. A ZIP validation pass is not equivalent to review approval or publication.

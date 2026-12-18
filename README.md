@@ -1,10 +1,10 @@
 # ArcanaRealm
 
-ArcanaRealm is a planned ChatGPT plugin for tarot readings and symbolic reflection. The distributable package will connect to the separately hosted ArcanaRealm MCP service at `https://mcp.arcanarealm.com/mcp`.
+ArcanaRealm is a ChatGPT plugin package for tarot readings and symbolic reflection. It connects to the separately hosted ArcanaRealm MCP service at `https://mcp.arcanarealm.com/mcp`.
 
 This repository is public and contains only plugin package files and public documentation. It must not contain the MCP implementation, tarot database, private configuration, credentials, or deployment secrets.
 
-## Planned capabilities
+## Capabilities
 
 - Daily card
 - Single-card reading
@@ -14,14 +14,12 @@ This repository is public and contains only plugin package files and public docu
 
 The experience is intended for reflection and entertainment. It does not provide factual predictions or professional medical, legal, or financial advice.
 
-## Status
-
-Architecture and submission requirements are being documented. The package is not installable or ready for submission yet.
+The package source and MCP service implementation are in progress. Public submission still requires the verified publisher identity, production service verification, final privacy/legal checks, and review materials described in [submission requirements](docs/submission.md).
 
 ## Repositories
 
 - Public plugin package: <https://github.com/indiewebstudio/arcanarealm-plugin>
-- Private MCP service: repository location to be confirmed
+- Private MCP service: `arcanarealm-mcp`
 
 The repositories remain independent and communicate only through the public MCP protocol.
 
@@ -33,4 +31,4 @@ The repositories remain independent and communicate only through the public MCP 
 - `docs/` records the architecture, tool contract, submission requirements, and testing plan.
 - `scripts/` will contain package validation and ZIP generation helpers; those development scripts will be excluded from the submission ZIP.
 
-Source card data and card images are staged outside both repositories in the workspace-level `_temp/` directory and, after review, belong only in the private MCP repository.
+Source card data and card images belong only in the private MCP repository. They are never packaged here.

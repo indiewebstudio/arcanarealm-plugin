@@ -54,25 +54,25 @@ The schema locations for listing metadata and review/publication material are `e
 
 The MCP service is stateless and unauthenticated for the initial product. It owns the tarot engine and owner-approved data/assets. It exposes five read-only capabilities: `get_daily_card`, `draw_single_card`, `draw_three_cards`, `get_card_meaning`, and `list_tarot_cards`. Responses include structured content and a readable text fallback. Personal questions and conversation history are not sent to the server.
 
-The backend selects cards using secure unbiased randomness, avoids duplicates within a spread, and calculates shared daily cards. The UI may reveal or inspect a card already selected by the backend but never chooses or silently replaces a card.
+The backend selects cards using secure unbiased randomness and avoids duplicates within a spread. Daily cards are fresh per backend call; the UI best-effort caches a daily result in browser-profile storage. It does not create or send a user ID, so cards are not guaranteed to persist across devices or hosts. The UI may display an already selected card but never chooses or silently replaces a card.
 
 ## Technical direction
 
 - Node.js LTS and strict TypeScript.
 - Current stable official MCP TypeScript SDK v2; its current package names include `@modelcontextprotocol/server` and `@modelcontextprotocol/client`. Do not start from v1 examples using `@modelcontextprotocol/sdk` without checking migration/current docs.
 - Streamable HTTP transport, Zod schemas compatible with selected SDK generation, and standard MCP Apps UI.
-- Docker behind Nginx on the existing Hetzner VPS, intended public endpoint `https://mcp.arcanarealm.com/mcp`.
+- Plain Node.js 24 process under systemd behind Nginx, at `https://mcp.arcanarealm.com/mcp`; the owner deploys and manages the VPS.
 - No database, Redis, user tracking, analytics, or external AI API unless a demonstrated need changes this decision.
 
-## Daily card date semantics
+## Daily card behavior
 
-`date` is an optional calendar date in `YYYY-MM-DD`. If supplied, it alone identifies the shared daily card; `timezone` does not alter that date. `timezone` is an optional IANA timezone used only when `date` is omitted to determine today's local date. If both are omitted, use UTC. Reject invalid dates and timezone identifiers clearly.
+`get_daily_card` has no input and draws a fresh backend-selected upright card. The shared UI stores the first result for the browser's local day when storage is available; text-only hosts see each call's fresh result. There is no account identity or server-side user state, so cross-device persistence is not provided.
 
 ## One shared UI resource
 
 Use one HTML/UI bundle and one `ui://` resource referenced by applicable tools. The shared UI selects its view from tool identity and returned structured content (daily card, single reading, three-card spread, details, or explorer). It supports reveal, orientation, spread positions, meanings, filtering, and explicit redraw. Keep text-only tool results useful if a host does not render UI. Prefer standard MCP Apps APIs and verify each host independently; ChatGPT UI support does not establish Claude compatibility.
 
-The website's public card pages reference image URLs under `https://arcanarealm.com/assets/cards/` (the Fool is `00-TheFool.webp`) and identify the deck as Rider–Waite–Smith. Owner-provided files were supplied in workspace `_temp/` and moved, without editing, into the private MCP repository; do not fetch web assets independently. The Fool WebP visually resembles the traditional Rider–Waite–Smith scan, but neither visual appearance nor the deck name establishes the exact source, restoration, or reuse rights. No rights statement was included in the manifest/readme. For the initial UI, prefer serving approved files from `mcp.arcanarealm.com` and declare only that exact origin in `_meta.ui.csp.resourceDomains`. If the UI instead loads images directly from the existing site, explicitly declare `https://arcanarealm.com` and verify the host review. Keep `connectDomains` empty unless the UI actually makes network requests.
+Owner-provided files were supplied in workspace `_temp/` and moved, without editing, into the private MCP repository; do not fetch web assets independently. The source files do not establish image reuse rights; confirm these before production use. Nginx serves images from the private repo's `public/cards/` at `https://mcp.arcanarealm.com/cards/`; Node has no image route. Production CSP `resourceDomains` contains only `https://mcp.arcanarealm.com`. Keep `connectDomains` empty unless the UI actually makes network requests. Image filenames are immutable for cache correctness; give changed artwork a new filename and update its data reference.
 
 ## Cloudflare, Nginx, and request origin
 
@@ -86,9 +86,9 @@ Treat readings as symbolic reflection and entertainment, not validated predictio
 
 ## Open owner decisions and inputs
 
-- Choose the hosting VPS and confirm Cloudflare routing, firewall rules, and Nginx ownership. No VPS has been inspected or selected.
+- The owner has prepared the VPS and manages deployment, Cloudflare routing, and Nginx.
 - Choose OpenAI publisher identity: Indie Web Studio business verification or individual verification/name.
 - Owner-supplied card data/assets were moved from workspace `_temp/` into this private repository. The JSON set parses and contains a full deck; image provenance remains undocumented in the supplied files. Review rights before deploying or publishing images. Never place the deck or card files in the public repo.
 - Verify exact privacy/terms page content and reachability, including whether server operational logs are covered.
 - Confirm whether the public contact page suffices as the support URL and that its contact method is current.
-- No MCP implementation, deployment, or host validation has taken place.
+- The MCP implementation and deployment reference files are in the private repository. No production deployment or host validation has taken place.

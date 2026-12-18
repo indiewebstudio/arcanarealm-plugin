@@ -10,35 +10,34 @@ Card outputs use stable `id` and `slug`, `name`, `number`, `arcana` (`major` or 
 
 | Tool | Input | Result |
 | --- | --- | --- |
-| `get_daily_card` | `date?: YYYY-MM-DD`, `timezone?: IANA timezone` | One card for a date/local-day; shared-vs-per-visitor behavior is pending owner decision |
+| `get_daily_card` | None | One fresh upright card from the backend; the shared UI best-effort caches the first card per local day in that browser profile |
 | `draw_single_card` | None | One secure-random upright card |
-| `draw_three_cards` | `spread_type` enum | Three distinct upright cards in named spread positions |
+| `draw_three_cards` | `spread`: `three-card`, `past-present-future`, or `love-reading` | Three distinct upright cards in the selected spread's positions |
 | `get_card_meaning` | `card_id`, `orientation` enum | Selected card's traditional symbolic meaning and keywords |
 | `list_tarot_cards` | `arcana?`, `suit?`, `limit?`, `offset?` | Stable, filtered page of cards and pagination metadata |
 
 ### `get_daily_card`
 
-The initial proposal is an optional calendar date `date` in `YYYY-MM-DD` plus an optional IANA timezone. If date is supplied, it identifies the card and timezone does not alter it; if date is omitted, timezone resolves today's local date (UTC by default). However, the supplied `daily-card.json` says `daily_per_visitor` and redraw on next local day. The final API and behavior must follow the owner's choice between the two contracts. Reject impossible dates and invalid timezone identifiers with a safe, specific error.
+Each call asks the backend for a fresh upright card. The UI stores the first result for the browser's local day when storage is available and reuses it in that browser profile. MCP provides no dependable user identity across devices, and the service does not collect one, so this is not cross-device persistence. A text-only host sees the card returned by the current call.
 
 ### `draw_three_cards`
 
-The currently proposed `spread_type` values and positions:
+Supported `spread` values and positions:
 
-- `past_present_future`: Past, Present, Future
-- `situation_challenge_advice`: Situation, Challenge, Advice
-- `mind_body_spirit`: Mind, Body, Spirit
-- `option_a_option_b_reflection`: Option A, Option B, Reflection
+- `three-card`: Situation, Action, Outcome
+- `past-present-future`: Past, Present, Future
+- `love-reading`: You, Them, Connection
 
-All three cards are distinct. These position labels are prompts for symbolic reflection, not factual predictions. The supplied spread data uses Situation / Action / Outcome for its generic three-card spread; mapping that data to an initial offered spread is part of the pending contract decision.
+All three cards are distinct. These position labels are prompts for symbolic reflection, not factual predictions.
 
 ## Annotations
 
-Each tool must publish explicit MCP annotations. Planned values for every tool: `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`. Each is justified because the tool only reads the local, bundled card library and returns a draw or lookup; it does not mutate data, contact outside services, or make an irreversible change. `idempotentHint` should reflect the actual call: deterministic lookups are idempotent; random draws are not.
+Every tool publishes `readOnlyHint: true`, `destructiveHint: false`, and `openWorldHint: false`. Each tool reads the local card library and returns a draw or lookup; it does not mutate data or contact outside services. Random draws are not idempotent; deterministic lookups are.
 
 ## Pending source-data alignment
 
-The staged `data/README.md` specifies upright-only interactive readings and says reversed meanings are educational card-detail content. The owner confirmed that readings will not draw reversed cards. The staged daily spread specifies `daily_per_visitor`, while the initial brief specified one shared deterministic card; the owner decision on that behavior is still pending.
+Interactive draws are upright-only. Reversed meanings are available only as educational reference content in `get_card_meaning`.
 
 ## UI resource
 
-Applicable tools reference one shared `ui://arcanarealm/tarot.html` resource. The HTML bundle chooses the view from the calling tool/result, and only displays returned cards. Redraw calls a tool only after explicit user action. A text response remains usable when a host does not render MCP Apps.
+All five tools reference one shared `ui://arcanarealm/tarot.html` resource. The HTML bundle chooses its view from returned structured content and only displays backend-selected cards. It does not silently redraw. A text response remains usable when a host does not render MCP Apps.
